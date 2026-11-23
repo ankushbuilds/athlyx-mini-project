@@ -35,9 +35,9 @@
     flex: 1;
     min-width: 0;
 
-    width: calc(100% - 76px);
+    width: calc(100% - var(--sidebar-width, 70px));
 
-    margin-left: 76px;
+    margin-left: var(--sidebar-width, 70px);
     padding: 28px 30px;
 
     box-sizing: border-box;
@@ -888,9 +888,9 @@
 @media (max-width: 900px) {
 
     .messages-main {
-        width: calc(100% - 70px);
+        width: calc(100% - var(--sidebar-width, 70px));
 
-        margin-left: 70px;
+        margin-left: var(--sidebar-width, 70px);
 
         padding: 22px;
     }
@@ -913,9 +913,9 @@
 @media (max-width: 700px) {
 
     .messages-main {
-        width: 100%;
+        width: calc(100% - var(--sidebar-width, 70px));
 
-        margin-left: 0;
+        margin-left: var(--sidebar-width, 70px);
 
         padding: 14px;
     }

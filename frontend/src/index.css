@@ -19,6 +19,7 @@
   --app-danger: #c96863;
   --app-radius: 14px;
   --app-shadow: 0 22px 60px rgba(0, 0, 0, .34);
+  --sidebar-width: 70px;
 }
 
 .landing,
@@ -2134,8 +2135,30 @@ button {
     padding: 0 5%;
   }
 
+  .home-logo {
+    flex-shrink: 0;
+  }
+
+  .home-nav-actions {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .home-nav {
+    flex: 1 1 auto;
+    min-width: 0;
     gap: 15px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-nav button {
+    flex: 0 0 auto;
   }
 
   .home-hero {
@@ -2282,19 +2305,36 @@ button {
   }
 
   .home-nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    white-space: normal;
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: auto;
+    white-space: nowrap;
+    gap: 8px;
+    overflow: visible;
   }
 
   .home-nav-actions {
-    flex-direction: column;
-    gap: 16px;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 12px;
     width: 100%;
+    min-width: 0;
   }
 
-  .home-nav {
+  .home-nav button {
     width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+
+  .language-switcher {
+    flex: 0 0 116px;
+    min-height: 44px;
+    align-self: flex-end;
   }
 
   .home-hero {
@@ -4324,7 +4364,7 @@ body {
   right: auto;
   bottom: 0;
   z-index: 1100;
-  width: 70px;
+  width: var(--sidebar-width);
   height: calc(100vh - 70px);
   min-height: calc(100vh - 70px);
   margin: 0;
@@ -4371,11 +4411,11 @@ body {
 .discover-page,
 .opportunities-page {
   position: relative;
-  width: calc(100% - 70px);
+  width: calc(100% - var(--sidebar-width));
   max-width: none;
   min-width: 0;
   min-height: calc(100vh - 70px);
-  margin-left: 70px;
+  margin-left: var(--sidebar-width);
   padding: 0 35px;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -4457,8 +4497,12 @@ body {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --sidebar-width: 64px;
+  }
+
   .sidebar-icon-only {
-    width: 64px;
+    width: var(--sidebar-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 20px 0;
@@ -4479,21 +4523,25 @@ body {
   .settings-page,
   .discover-page,
   .opportunities-page {
-    width: calc(100% - 64px);
-    margin-left: 64px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding-left: 35px !important;
     padding-right: 35px !important;
   }
 }
 
 @media (max-width: 600px) {
+  :root {
+    --sidebar-width: 58px;
+  }
+
   .sidebar-icon-only {
     position: fixed;
     top: 70px;
     left: 0;
     right: auto;
     bottom: 0;
-    width: 58px;
+    width: var(--sidebar-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 15px 0;
@@ -4524,8 +4572,8 @@ body {
   .settings-page,
   .discover-page,
   .opportunities-page {
-    width: calc(100% - 58px);
-    margin-left: 58px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
   }
 
   .dashboard-content {
@@ -4582,8 +4630,12 @@ body {
 }
 
 @media (max-width: 480px) {
+  :root {
+    --sidebar-width: 54px;
+  }
+
   .sidebar-icon-only {
-    width: 54px;
+    width: var(--sidebar-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 12px 0;
@@ -4604,8 +4656,8 @@ body {
   .settings-page,
   .discover-page,
   .opportunities-page {
-    width: calc(100% - 54px);
-    margin-left: 54px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding-left: 20px !important;
     padding-right: 20px !important;
   }
@@ -4635,8 +4687,12 @@ body {
 }
 
 @media (max-width: 360px) {
+  :root {
+    --sidebar-width: 50px;
+  }
+
   .sidebar-icon-only {
-    width: 50px;
+    width: var(--sidebar-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 10px 0;
@@ -4657,8 +4713,8 @@ body {
   .settings-page,
   .discover-page,
   .opportunities-page {
-    width: calc(100% - 50px);
-    margin-left: 50px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
@@ -5271,11 +5327,11 @@ body {
 
 .showcase-page {
   position: relative;
-  width: calc(100% - 70px);
+  width: calc(100% - var(--sidebar-width));
   max-width: none;
   min-width: 0;
   min-height: calc(100vh - 70px);
-  margin-left: 70px;
+  margin-left: var(--sidebar-width);
   padding: 45px 35px 60px !important;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -5927,8 +5983,8 @@ body {
 
 @media (max-width: 900px) {
   .showcase-page {
-    width: calc(100% - 64px);
-    margin-left: 64px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding-top: 45px !important;
   }
 }
@@ -5959,8 +6015,8 @@ body {
 
 @media (max-width: 600px) {
   .showcase-page {
-    width: calc(100% - 54px);
-    margin-left: 54px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding-top: 25px !important;
     padding-bottom: 40px !important;
   }
@@ -5997,8 +6053,8 @@ body {
 
 @media (max-width: 480px) {
   .showcase-page {
-    width: calc(100% - 50px);
-    margin-left: 50px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
   }
 
   .showcase-header h1 {
@@ -6032,8 +6088,8 @@ body {
 
 @media (max-width: 360px) {
   .showcase-page {
-    width: calc(100% - 50px);
-    margin-left: 50px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding-top: 20px !important;
   }
 }
@@ -6756,9 +6812,9 @@ body {
 
 .coach-athletes-content {
   flex: 1;
-  width: calc(100% - 70px);
+  width: calc(100% - var(--sidebar-width));
   min-width: 0;
-  margin-left: 70px;
+  margin-left: var(--sidebar-width);
   padding: 32px 36px 50px;
   background: #111111;
   color: #f2f2f2;
@@ -7186,8 +7242,8 @@ body {
 
 @media (max-width: 800px) {
    .coach-athletes-content {
-    width: calc(100% - 70px);
-    margin-left: 70px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding: 26px 22px 35px;
   }
 
@@ -7207,8 +7263,8 @@ body {
 
 @media (max-width: 600px) {
     .coach-athletes-content {
-    width: calc(100% - 70px);
-    margin-left: 70px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding: 22px 16px 30px;
   }
 
@@ -9525,8 +9581,8 @@ body {
    ========================================================== */
 
 .dashboard-main {
-    margin-left: 54px !important;
-    width: calc(100% - 76px) !important;
+    margin-left: var(--sidebar-width) !important;
+    width: calc(100% - var(--sidebar-width)) !important;
     min-width: 0;
     box-sizing: border-box;
 }
@@ -9536,9 +9592,7 @@ body {
 .challenges-page {
     width: 100%;
     max-width: 1400px;
-
-    margin-left: 24px;
-    margin-right: 24px;
+    margin: 0 auto;
 
     padding: 28px 32px 40px;
     box-sizing: border-box;
@@ -9550,12 +9604,6 @@ body {
    ========================================================== */
 
 @media (max-width: 700px) {
-
-    .dashboard-main {
-        margin-left: 0 !important;
-        width: 100% !important;
-    }
-
     .challenges-page {
         margin-left: 0;
         margin-right: 0;
@@ -11511,7 +11559,7 @@ body {
 .athlyx-op-main {
   flex: 1;
   min-width: 0;
-  margin-left: 76px;
+  margin-left: var(--sidebar-width);
   padding: 32px;
 }
 
@@ -12492,7 +12540,7 @@ body {
   flex: 1;
   min-width: 0;
   min-height: 100vh;
-  margin-left: 76px;
+  margin-left: var(--sidebar-width);
   padding: 32px;
   background: #111111;
   color: #f1eee9;
@@ -12958,7 +13006,7 @@ body {
 
 @media (max-width: 768px) {
   .shortlist-page {
-    margin-left: 76px;
+    margin-left: var(--sidebar-width);
     padding: 22px 18px;
   }
 
@@ -13041,7 +13089,8 @@ body {
 
 .settings-page {
   min-height: 100vh;
-  margin-left: 82px;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
   padding: 28px 24px;
   background: #111315;
   color: #f1f1f1;
@@ -13278,7 +13327,8 @@ body {
 /* Responsive */
 @media (max-width: 900px) {
   .settings-page {
-    margin-left: 70px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding: 24px 18px;
   }
 
@@ -13289,7 +13339,8 @@ body {
 
 @media (max-width: 600px) {
   .settings-page {
-    margin-left: 0;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
     padding: 20px 14px;
   }
 
