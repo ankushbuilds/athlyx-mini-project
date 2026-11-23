@@ -790,7 +790,7 @@ button {
   color: #b8afa5;
   font-size: 15px;
   cursor: pointer;
-  transition: .3s;
+  transition: color .3s ease;
 }
 
 .home-nav button:hover {
@@ -1160,6 +1160,9 @@ button {
 }
 
 .dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 1201;
   height: 70px;
   padding: 0 30px;
   display: flex;
@@ -2159,6 +2162,13 @@ button {
 
   .home-nav button {
     flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .home-nav-actions .language-switcher {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .home-hero {
@@ -2299,42 +2309,65 @@ button {
 @media (max-width:600px) {
   .home-header {
     height: auto;
-    padding: 20px 5%;
+    padding: 20px 2%;
     flex-direction: column;
     gap: 20px;
   }
 
   .home-nav {
-    display: grid;
+    display: flex;
     flex: 1 1 auto;
     min-width: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: auto;
+    justify-content: space-between;
     white-space: nowrap;
-    gap: 8px;
+    gap: clamp(2px, 0.7vw, 5px);
     overflow: visible;
   }
 
   .home-nav-actions {
     flex-direction: row;
-    align-items: flex-end;
-    gap: 12px;
+    align-items: center;
+    gap: clamp(2px, 0.8vw, 5px);
     width: 100%;
     min-width: 0;
   }
 
   .home-nav button {
-    width: 100%;
+    flex: 1 1 auto;
+    width: auto;
     min-width: 44px;
     min-height: 44px;
-    padding: 8px 6px;
-    font-size: 14px;
+    padding: 8px 1px;
+    font-size: clamp(12px, 3.2vw, 14px);
   }
 
-  .language-switcher {
-    flex: 0 0 116px;
+  .home-nav-actions .language-switcher {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 44px;
     min-height: 44px;
-    align-self: flex-end;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #b8afa5;
+    font-size: clamp(12px, 3.2vw, 14px);
+    font-weight: 400;
+    gap: clamp(2px, 0.6vw, 4px);
+  }
+
+  .home-nav-actions .language-switcher:hover {
+    color: #fff;
+  }
+
+  .home-nav-actions .language-switcher span[aria-hidden="true"] {
+    display: none;
+  }
+
+  .home-nav-actions .language-switcher__arrow {
+    color: inherit;
+    font-size: 0.8em;
   }
 
   .home-hero {
@@ -4340,11 +4373,11 @@ body,
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .dashboard-layout {
