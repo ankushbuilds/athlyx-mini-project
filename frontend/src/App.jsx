@@ -14,6 +14,7 @@ import Help from "./pages/Help";
 import Discover from "./pages/Discover";
 
 import Messages from "./components/Messages";
+import { SidebarProvider } from "./components/SidebarProvider";
 
 // ==========================================
 // ATHLETE PAGES
@@ -81,7 +82,8 @@ const App = () => {
 
     return (
         <BrowserRouter>
-            <Routes>
+            <SidebarProvider>
+                <Routes>
 
                 {/* ==========================================
                     PUBLIC ROUTES
@@ -374,7 +376,8 @@ const App = () => {
                     element={<ScoutSettings />}
                 />
 
-            </Routes>
+                </Routes>
+            </SidebarProvider>
         </BrowserRouter>
     );
 };

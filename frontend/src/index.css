@@ -20,6 +20,7 @@
   --app-radius: 14px;
   --app-shadow: 0 22px 60px rgba(0, 0, 0, .34);
   --sidebar-width: 70px;
+  --sidebar-open-width: 70px;
 }
 
 .landing,
@@ -4372,6 +4373,10 @@ body,
   padding: 0;
 }
 
+#navbar-root {
+  display: contents;
+}
+
 html {
   overflow-x: clip;
 }
@@ -4397,7 +4402,7 @@ body {
   right: auto;
   bottom: 0;
   z-index: 1100;
-  width: var(--sidebar-width);
+  width: var(--sidebar-open-width);
   height: calc(100vh - 70px);
   min-height: calc(100vh - 70px);
   margin: 0;
@@ -4414,6 +4419,41 @@ body {
   border-bottom: none;
   background: #111315;
   isolation: isolate;
+  transition: transform .22s ease;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1300;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 8px;
+  background: #111315;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+  background: #171a1d;
+}
+
+.dashboard-header .logo {
+  margin-left: 54px;
+}
+
+body.sidebar-closed {
+  --sidebar-width: 0px;
+}
+
+body.sidebar-closed .sidebar-icon-only {
+  transform: translateX(-100%);
 }
 
 .sidebar-item {
@@ -4532,10 +4572,11 @@ body {
 @media (max-width: 900px) {
   :root {
     --sidebar-width: 64px;
+    --sidebar-open-width: 64px;
   }
 
   .sidebar-icon-only {
-    width: var(--sidebar-width);
+    width: var(--sidebar-open-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 20px 0;
@@ -4566,6 +4607,7 @@ body {
 @media (max-width: 600px) {
   :root {
     --sidebar-width: 58px;
+    --sidebar-open-width: 58px;
   }
 
   .sidebar-icon-only {
@@ -4574,7 +4616,7 @@ body {
     left: 0;
     right: auto;
     bottom: 0;
-    width: var(--sidebar-width);
+    width: var(--sidebar-open-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 15px 0;
@@ -4665,10 +4707,11 @@ body {
 @media (max-width: 480px) {
   :root {
     --sidebar-width: 54px;
+    --sidebar-open-width: 54px;
   }
 
   .sidebar-icon-only {
-    width: var(--sidebar-width);
+    width: var(--sidebar-open-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 12px 0;
@@ -4722,10 +4765,11 @@ body {
 @media (max-width: 360px) {
   :root {
     --sidebar-width: 50px;
+    --sidebar-open-width: 50px;
   }
 
   .sidebar-icon-only {
-    width: var(--sidebar-width);
+    width: var(--sidebar-open-width);
     height: calc(100vh - 70px);
     min-height: calc(100vh - 70px);
     padding: 10px 0;

@@ -4,8 +4,7 @@ import axios from "axios";
 import {
   FiUser,
   FiCompass,
-  FiBriefcase,
-  FiLogOut
+  FiBriefcase
 } from "react-icons/fi";
 import AthleteSidebar from "../../components/AthleteSidebar";
 
@@ -143,38 +142,8 @@ const AthleteDashboard = () => {
     return "progress-complete";
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    navigate("/auth", {
-      replace: true
-    });
-  };
-
   return (
     <div className="athlete-dashboard">
-      <header className="dashboard-header">
-        <div className="logo">
-          <img
-            src="/logo.png"
-            alt="Athlyx"
-          />
-
-          <span>Athlyx</span>
-        </div>
-
-        <div className="header-right">
-          <button
-            className="logout-btn"
-            onClick={handleLogout}
-          >
-            <FiLogOut size={18} />
-            <span>Logout</span>
-          </button>
-        </div>
-      </header>
-
       <div className="dashboard-layout">
         <AthleteSidebar />
 

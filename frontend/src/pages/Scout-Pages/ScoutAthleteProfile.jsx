@@ -136,21 +136,6 @@ const ScoutAthleteProfile = () => {
     return (
       <div className="athlete-dashboard">
 
-        <header className="dashboard-header">
-
-          <div className="logo">
-
-            <img
-              src="/logo.png"
-              alt="Athlyx"
-            />
-
-            <span>Athlyx</span>
-
-          </div>
-
-        </header>
-
         <div className="dashboard-layout">
 
           <ScoutSidebar />
@@ -172,21 +157,6 @@ const ScoutAthleteProfile = () => {
   if (!athlete) {
     return (
       <div className="athlete-dashboard">
-
-        <header className="dashboard-header">
-
-          <div className="logo">
-
-            <img
-              src="/logo.png"
-              alt="Athlyx"
-            />
-
-            <span>Athlyx</span>
-
-          </div>
-
-        </header>
 
         <div className="dashboard-layout">
 
@@ -231,24 +201,6 @@ const ScoutAthleteProfile = () => {
 
   return (
     <div className="athlete-dashboard">
-
-      {/* ================= HEADER ================= */}
-
-      <header className="dashboard-header">
-
-        <div className="logo">
-
-          <img
-            src="/logo.png"
-            alt="Athlyx"
-          />
-
-          <span>Athlyx</span>
-
-        </div>
-
-      </header>
-
 
       {/* ================= LAYOUT ================= */}
 

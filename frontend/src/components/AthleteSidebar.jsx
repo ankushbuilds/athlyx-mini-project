@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
+import DashboardNavbar from "./DashboardNavbar";
 
 import {
   FiGrid,
@@ -296,7 +297,9 @@ const AthleteSidebar = () => {
   // ======================================================
 
   return (
-    <aside className="sidebar-icon-only">
+    <>
+      <DashboardNavbar />
+      <aside className="sidebar-icon-only">
 
       {/* ==================================================
           DASHBOARD
@@ -492,7 +495,8 @@ const AthleteSidebar = () => {
         <FiSettings size={22} />
       </div>
 
-    </aside>
+      </aside>
+    </>
   );
 };
 

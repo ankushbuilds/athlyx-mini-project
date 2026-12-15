@@ -7,8 +7,7 @@ import {
   FiUserPlus,
   FiMessageCircle,
   FiCompass,
-  FiBriefcase,
-  FiLogOut
+  FiBriefcase
 } from "react-icons/fi";
 import AcademySidebar from "../../components/AcademySidebar";
 
@@ -238,59 +237,12 @@ const AcademyDashboard = () => {
   // LOGOUT
   // ==========================================
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    navigate("/auth", {
-      replace: true
-    });
-  };
-
   // ==========================================
   // RETURN
   // ==========================================
 
   return (
     <div className="athlete-dashboard">
-
-      {/* ========================================
-          TOP HEADER
-      ======================================== */}
-
-      <header className="dashboard-header">
-
-        <div className="logo">
-
-          <img
-            src="/logo.png"
-            alt="Athlyx"
-          />
-
-          <span>
-            Athlyx
-          </span>
-
-        </div>
-
-        <div className="header-right">
-
-          <button
-            className="logout-btn"
-            onClick={handleLogout}
-          >
-
-            <FiLogOut size={18} />
-
-            <span>
-              Logout
-            </span>
-
-          </button>
-
-        </div>
-
-      </header>
 
       {/* ========================================
           DASHBOARD LAYOUT
