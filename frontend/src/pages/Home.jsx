@@ -1,5 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import {
+  LuCalendarDays,
+  LuFileUser,
+  LuMessageCircle,
+  LuUsers,
+  LuVideo
+} from "react-icons/lu";
 import Navbar from "../components/Navbar";
 
 const Home = () => {
@@ -38,6 +45,50 @@ const Home = () => {
               </button>
             </div>
           </div>
+        </section>
+
+        <section className="home-features" aria-labelledby="home-features-title">
+          <div className="home-features-heading">
+            <h2 id="home-features-title">{t("home.featuresTitle")}</h2>
+            <p>{t("home.featuresDescription")}</p>
+          </div>
+
+          <div className="home-features-grid">
+            <article className="home-feature-card">
+              <LuFileUser className="home-feature-icon" aria-hidden="true" />
+              <h3>{t("home.resumeTitle")}</h3>
+              <p>{t("home.resumeDescription")}</p>
+            </article>
+
+            <article className="home-feature-card">
+              <LuVideo className="home-feature-icon" aria-hidden="true" />
+              <h3>{t("home.showcaseTitle")}</h3>
+              <p>{t("home.showcaseDescription")}</p>
+            </article>
+
+            <article className="home-feature-card">
+              <LuCalendarDays className="home-feature-icon" aria-hidden="true" />
+              <h3>{t("home.opportunitiesTitle")}</h3>
+              <p>{t("home.opportunitiesDescription")}</p>
+            </article>
+
+            <article className="home-feature-card">
+              <LuUsers className="home-feature-icon" aria-hidden="true" />
+              <h3>{t("home.networkTitle")}</h3>
+              <p>{t("home.networkDescription")}</p>
+            </article>
+
+            <article className="home-feature-card">
+              <LuMessageCircle className="home-feature-icon" aria-hidden="true" />
+              <h3>{t("home.chatTitle")}</h3>
+              <p>{t("home.chatDescription")}</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="home-vision" aria-labelledby="home-vision-title">
+          <h2 id="home-vision-title">{t("home.visionTitle")}</h2>
+          <p>{t("home.visionDescription")}</p>
         </section>
 
         <section className="sports-section">
@@ -197,7 +248,7 @@ const Home = () => {
           </p>
 
           <button onClick={() => navigate("/auth")}>
-            {t("home.joinNow")}
+            {t("home.joinAthlyx")}
           </button>
         </section>
       </main>
