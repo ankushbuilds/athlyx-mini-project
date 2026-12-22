@@ -2315,12 +2315,6 @@ button {
     gap: 20px;
   }
 
-  .home-logo img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-  }
-
   .home-nav {
     display: flex;
     flex: 1 1 auto;
